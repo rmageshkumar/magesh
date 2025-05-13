@@ -87,6 +87,15 @@
         "description": "Portfolio website of Mageshkumar Rajendiran, Senior AEM Frontend Developer and UI Lead"
       }
     </script>
+    <script>
+      // Add preload class to prevent animation flicker
+      document.documentElement.classList.add('js-preload');
+      
+      // Remove preload class after page has loaded
+      window.addEventListener('load', function() {
+        document.documentElement.classList.remove('js-preload');
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
