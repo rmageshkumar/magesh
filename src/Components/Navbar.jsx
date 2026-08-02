@@ -33,7 +33,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between gap-6">
             <div>
               <a href="/">
-                <Logo width={150} className="h-10 w-auto" />
+                <Logo width={36} className="h-9 w-9" />
               </a>
             </div>
             <div>
@@ -94,7 +94,7 @@ const Navbar = () => {
           <div className="flex items-center justify-between px-2 py-2">
             <div>
               <a href="/">
-                <Logo width={100} className="h-8 w-auto" />
+                <Logo width={32} className="h-8 w-8" />
               </a>
             </div>
             <div className="flex items-center">

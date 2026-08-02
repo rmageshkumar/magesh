@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const Hero = () => {
   return (
-    <section className="flex min-h-screen flex-wrap items-center">
+    <section className="flex min-h-screen flex-wrap items-center pt-20 md:pt-24">
       <motion.div
         initial={{ opacity: 0, x: -50 }}
         animate={{ opacity: 1, x: 0 }}

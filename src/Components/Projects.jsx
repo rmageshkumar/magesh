@@ -38,18 +38,33 @@ const Projects = () => {
               className="absolute inset-0 flex flex-col items-center justify-center text-white opacity-0 backdrop-blur-lg transition-opacity duration-500 group-hover:opacity-100"
             >
               <h3 className="mb-2 text-xl">{project.name}</h3>
-              <p className="text-sm mb-12 p-4">{project.description}</p>
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-white px-4 py-2 text-black hover:bg-gray-300"
-              >
-                <div className="flex items-center">
-                  <span>View on GitHub</span>
-                  <MdArrowOutward />
-                </div>
-              </a>
+              <p className="text-sm mb-6 p-4">{project.description}</p>
+              <div className="flex gap-3">
+                {project.liveLink && (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-green-500 px-4 py-2 text-white hover:bg-green-600 text-sm"
+                  >
+                    <div className="flex items-center gap-1">
+                      <span>Live Demo</span>
+                      <MdArrowOutward />
+                    </div>
+                  </a>
+                )}
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-white px-4 py-2 text-black hover:bg-gray-300 text-sm"
+                >
+                  <div className="flex items-center gap-1">
+                    <span>GitHub</span>
+                    <MdArrowOutward />
+                  </div>
+                </a>
+              </div>
             </motion.div>
           </motion.div>
         ))}
