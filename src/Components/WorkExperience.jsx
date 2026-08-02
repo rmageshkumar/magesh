@@ -27,6 +27,7 @@ const WorkExperience = () => {
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.8 }}
         className="text-center text-4xl font-semibold tracking-tighter"
       >
@@ -36,7 +37,7 @@ const WorkExperience = () => {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
+        
         className="space-y-8 py-6 px-0 md:px-4"
       >
         {EXPERIENCES.map((experience, index) => (

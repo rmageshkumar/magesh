@@ -8,6 +8,7 @@ const Projects = () => {
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.8 }}
         className="mb-3 text-center text-3xl lg:text-4xl"
       >
@@ -18,6 +19,7 @@ const Projects = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             whileHover={{ scale: 1.05 }}
             key={project.id}
@@ -26,6 +28,7 @@ const Projects = () => {
             <motion.img
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               src={project.image}
               alt={project.name}
@@ -34,6 +37,7 @@ const Projects = () => {
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               className="absolute inset-0 flex flex-col items-center justify-center text-white opacity-0 backdrop-blur-lg transition-opacity duration-500 group-hover:opacity-100"
             >
