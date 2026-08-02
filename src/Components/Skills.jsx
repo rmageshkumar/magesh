@@ -123,6 +123,7 @@ const Skills = () => {
                   variants={iconVariants}
                   whileHover="hover"
                   className="mr-3 text-5xl"
+                  aria-hidden="true"
                 >
                   {skill.icon}
                 </motion.div>

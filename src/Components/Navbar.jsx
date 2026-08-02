@@ -58,8 +58,8 @@ const Navbar = () => {
         <div className="mx-auto hidden max-w-2xl items-center justify-center rounded-lg border border-stone-50/30 bg-black/20 py-3 backdrop-blur-lg lg:flex">
           <div className="flex items-center justify-between gap-6">
             <div>
-              <a href="/">
-                <Logo width={36} className="h-9 w-9" />
+              <a href="/" aria-label="Magesh R - Home">
+                <Logo width={36} className="h-9 w-9" aria-hidden="true" />
               </a>
             </div>
             <div>
@@ -119,8 +119,8 @@ const Navbar = () => {
         <div className="mx-4 rounded-lg bg-black/50 backdrop-blur-md lg:hidden">
           <div className="flex items-center justify-between px-2 py-2">
             <div>
-              <a href="/">
-                <Logo width={32} className="h-8 w-8" />
+              <a href="/" aria-label="Magesh R - Home">
+                <Logo width={32} className="h-8 w-8" aria-hidden="true" />
               </a>
             </div>
             <div className="flex items-center">
