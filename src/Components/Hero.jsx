@@ -11,9 +11,9 @@ const Hero = () => {
         transition={{ duration: 1 }}
         className="w-full md:w-1/2"
       >
-        <h2 className="my-8 p-2 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[7rem]">
+        <h1 className="my-8 p-2 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[7rem]">
           {HERO.name}
-        </h2>
+        </h1>
         <p className="p-2 text-3xl tracking-tighter lg:text-4xl">
           {HERO.greet}
         </p>

@@ -101,6 +101,8 @@ const Navbar = () => {
               <button
                 className="focus:outline-none lg:hidden"
                 onClick={toggleMobileMenu}
+                aria-label="Toggle navigation menu"
+                aria-expanded={isMobileMenuOpen}
               >
                 {isMobileMenuOpen ? (
                   <FaTimes className="h-6 w-5" />
