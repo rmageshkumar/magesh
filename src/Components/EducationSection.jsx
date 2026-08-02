@@ -6,8 +6,8 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.3,
-      delayChildren: 0.2,
+      staggerChildren: 0.12,
+      
     },
   },
 };
@@ -17,7 +17,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8 },
+    transition: { duration: 0.4, ease: "easeOut" },
   },
 };
 
@@ -28,7 +28,7 @@ const EducationSection = () => {
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
         className="text-center text-4xl font-semibold tracking-tighter"
       >
         Education
@@ -37,6 +37,7 @@ const EducationSection = () => {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
+        viewport={{ once: true }}
         
         className="space-y-6 py-6 px-0 md:px-4"
       >

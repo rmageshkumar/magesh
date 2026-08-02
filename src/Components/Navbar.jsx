@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 // import logo from "../assets/logo.png";
 import Logo from "./Logo";
 import { NAVIGATION_LINKS } from "../constants";
@@ -7,9 +7,35 @@ import { FaTimes } from "react-icons/fa";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
+
+  // Scroll spy: highlight active nav link
+  useEffect(() => {
+    const sectionIds = NAVIGATION_LINKS.map((link) =>
+      link.href.replace("#", ""),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
@@ -42,7 +68,7 @@ const Navbar = () => {
                   <li key={index}>
                     <a
                       href={item.href}
-                      className="text-sm hover:text-yellow-400"
+                      className={`text-sm transition-colors ${activeSection === item.href.replace("#", "") ? "text-yellow-400" : "hover:text-yellow-400"}`}
                       onClick={(e) => handleLinkClick(e, item.href)}
                     >
                       {item.label}
@@ -118,7 +144,7 @@ const Navbar = () => {
                 <li key={index}>
                   <a
                     href={item.href}
-                    className="block w-full text-lg"
+                    className={`block w-full text-lg transition-colors ${activeSection === item.href.replace("#", "") ? "text-yellow-400" : ""}`}
                     onClick={(e) => handleLinkClick(e, item.href)}
                   >
                     {item.label}

@@ -5,10 +5,7 @@ const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.3,
-      delayChildren: 0.2,
-    },
+    transition: { staggerChildren: 0.12 },
   },
 };
 
@@ -17,7 +14,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8 },
+    transition: { duration: 0.4, ease: "easeOut" },
   },
 };
 
@@ -37,7 +34,7 @@ const WorkExperience = () => {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        
+        viewport={{ once: true }}
         className="space-y-8 py-6 px-0 md:px-4"
       >
         {EXPERIENCES.map((experience, index) => (

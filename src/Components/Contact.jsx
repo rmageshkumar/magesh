@@ -111,7 +111,7 @@ const ContactForm = () => {
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className="my-8 text-center text-4xl font-semibold tracking-tighter"
       >
         Let's Connect
