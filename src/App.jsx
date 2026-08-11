@@ -11,6 +11,7 @@ import ContactForm from "./Components/ContactForm";
 import { Toaster } from "react-hot-toast";
 import Footer from "./Components/Footer";
 import ProjectPlanning from "./Components/ProjectPlanning";
+import SocialShare from "./Components/SocialShare";
 import { HelmetProvider } from "react-helmet-async";
 import SEO from "./Components/SEO";
 import { AnimationProvider } from "./context/AnimationContext";
@@ -31,6 +32,7 @@ function App() {
             <ProjectPlanning />
             <WorkExperience />
             <EducationSection />
+            <SocialShare />
             <ContactForm />
             <Footer />
             <Toaster />
