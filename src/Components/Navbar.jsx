@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { NAVIGATION_LINKS } from "../constants";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   const toggleMobileMenu = () => setIsMobileMenuOpen((open) => !open);
 
@@ -64,7 +65,11 @@ const Navbar = () => {
                 <li key={index}>
                   <a
                     href={item.href}
-                    className="rounded-xl px-3 py-2 text-sm text-stone-200 transition hover:bg-white/10 hover:text-yellow-400"
+                    className={`rounded-xl px-3 py-2 text-sm transition hover:bg-white/10 hover:text-yellow-400 ${
+                      activeSection === item.href.replace("#", "")
+                        ? "bg-white/10 text-yellow-400"
+                        : "text-stone-200"
+                    }`}
                     onClick={(e) => handleLinkClick(e, item.href)}
                   >
                     {item.label}
@@ -99,7 +104,11 @@ const Navbar = () => {
               <li key={index}>
                 <a
                   href={item.href}
-                  className="block rounded-xl px-3 py-2.5 text-base text-stone-200 transition hover:bg-white/10 hover:text-yellow-400"
+                  className={`block rounded-xl px-3 py-2.5 text-base transition hover:bg-white/10 hover:text-yellow-400 ${
+                    activeSection === item.href.replace("#", "")
+                      ? "bg-white/10 text-yellow-400"
+                      : "text-stone-200"
+                  }`}
                   onClick={(e) => handleLinkClick(e, item.href)}
                 >
                   {item.label}
