@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import Navbar from "./Navbar";
 import { fetchPublishedPost, fetchPublishedPosts, isSupabaseConfigured } from "../lib/blogApi";
 import "./BlogPage.css";
 
@@ -11,62 +12,67 @@ const fallbackPost = {
 
 function BlogIndex({ posts }) {
   return (
-    <main className="blog-main">
-      <div className="blog-kicker">TECHNOREAD · AEM</div>
-      <h1>AEM Edge Delivery Services</h1>
-      <p className="blog-index-lead">
-        Practical tutorials for building, authoring, optimising and deploying modern AEM Edge Delivery Services websites.
-      </p>
+    <main className="blog-container">
+      <section className="blog-hero">
+        <span className="blog-eyebrow">TECHNOREAD · AEM</span>
+        <h1>AEM Edge Delivery Services</h1>
+        <p>
+          Practical tutorials for building, authoring, optimising and deploying
+          modern AEM Edge Delivery Services websites.
+        </p>
+      </section>
 
-      {posts.length > 0 ? (
-        posts.map((post) => (
-          <a className="blog-card" href={"/blog/" + post.slug} key={post.id}>
-            <span className="blog-card-tag">
-              {post.category} · 12 min read
-            </span>
-            <h2>{post.title}</h2>
-            <p>{post.description}</p>
-            <span className="blog-read">Read tutorial →</span>
-          </a>
-        ))
-      ) : (
-        <div className="blog-callout">
-          <strong>No published articles yet</strong>
-          <p>
-            Run the Supabase schema and seed script to publish the first
-            Technoread AEM EDS tutorial.
-          </p>
-        </div>
-      )}
+      <section className="blog-list" aria-label="Blog articles">
+        {posts.length > 0 ? (
+          posts.map((post) => (
+            <a className="blog-card" href={"/blog/" + post.slug} key={post.id}>
+              <div className="blog-card-top">
+                <span>{post.category}</span>
+                <span>12 min read</span>
+              </div>
+              <h2>{post.title}</h2>
+              <p>{post.description}</p>
+              <span className="blog-read">Read tutorial <span aria-hidden="true">→</span></span>
+            </a>
+          ))
+        ) : (
+          <div className="blog-callout">
+            <strong>No published articles yet</strong>
+            <p>Run the Supabase schema and seed script to publish the first Technoread AEM EDS tutorial.</p>
+          </div>
+        )}
+      </section>
     </main>
   );
 }
 
 function Article({ post }) {
   return (
-    <article className="blog-article" dangerouslySetInnerHTML={{ __html: post.content }} />
+    <main className="blog-container">
+      <article className="blog-article">
+        <a className="blog-back" href="/blog">← All AEM tutorials</a>
+        <div className="blog-article-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+        <a className="blog-back blog-back-bottom" href="/blog">← Back to all tutorials</a>
+      </article>
+    </main>
   );
 }
 
 function LoadingState() {
   return (
-    <main className="blog-main">
-      <p className="blog-index-lead">Loading articles…</p>
+    <main className="blog-container">
+      <section className="blog-panel blog-state">Loading articles…</section>
     </main>
   );
 }
 
 function ErrorState() {
   return (
-    <main className="blog-main">
-      <div className="blog-callout">
+    <main className="blog-container">
+      <section className="blog-panel blog-state">
         <strong>Unable to load the blog</strong>
-        <p>
-          Please check the Supabase configuration and confirm that the
-          <code>blog_posts</code> table has been created with its public-read
-          policy.
-        </p>
-      </div>
+        <p>Please check the Supabase configuration and confirm that the <code>blog_posts</code> table is available.</p>
+      </section>
     </main>
   );
 }
@@ -126,24 +132,9 @@ export default function BlogPage() {
       </Helmet>
 
       <div className="blog-shell">
-        <header className="blog-header">
-          <a className="blog-brand" href="/">Technoread</a>
-          <a className="blog-home" href="/">← Back to portfolio</a>
-        </header>
-
-        {loading ? (
-          <LoadingState />
-        ) : error ? (
-          <ErrorState />
-        ) : articleSlug ? (
-          article ? (
-            <Article post={article} />
-          ) : (
-            <ErrorState />
-          )
-        ) : (
-          <BlogIndex posts={posts} />
-        )}
+        <Navbar />
+        <div className="blog-top-space" />
+        {loading ? <LoadingState /> : error ? <ErrorState /> : articleSlug ? (article ? <Article post={article} /> : <ErrorState />) : <BlogIndex posts={posts} />}
       </div>
     </HelmetProvider>
   );
