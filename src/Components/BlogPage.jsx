@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import "./BlogPage.css";
 
 const post = {
@@ -129,7 +129,7 @@ function BlogIndex() {
 export default function BlogPage() {
   const isArticle = window.location.pathname === "/blog/" + post.slug;
   return (
-    <>
+    <HelmetProvider>
       <Helmet>
         <title>{isArticle ? post.title : "AEM EDS Tutorials | Technoread"}</title>
         <meta name="description" content={post.description} />
@@ -142,6 +142,6 @@ export default function BlogPage() {
         </header>
         {isArticle ? <Article /> : <BlogIndex />}
       </div>
-    </>
+    </HelmetProvider>
   );
 }
