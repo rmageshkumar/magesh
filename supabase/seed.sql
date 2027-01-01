@@ -13,7 +13,7 @@ insert into public.blog_posts (
   'AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production',
   'A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.',
   $eds_content$
-'<div class="blog-kicker">AEM · 12 min read</div>
+<div class="blog-kicker">AEM · 12 min read</div>
 <h1>AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production</h1>
 <p class="blog-lead">A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.</p>
 <div class="blog-meta">Published January 1, 2027 · Mageshkumar Rajendiran</div>
