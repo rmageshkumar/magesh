@@ -1,78 +1,39 @@
 import React from "react";
 
-const Logo = ({ width = 220, className = "" }) => {
-  return (
-    <svg
-      width={width}
-      height={width * 0.55}
-      viewBox="0 0 300 180"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f5f5f4" />
-          <stop offset="100%" stopColor="#a8a29e" />
-        </linearGradient>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
-      </defs>
+const Logo = ({ width = 220, className = "" }) => (
+  <svg
+    width={width}
+    height={width * 0.42}
+    viewBox="0 0 360 150"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Technoread"
+  >
+    <defs>
+      <linearGradient id="technoreadLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#fde68a" />
+        <stop offset="100%" stopColor="#facc15" />
+      </linearGradient>
+    </defs>
 
-      {/* Main logo container with subtle background */}
-      <rect
-        x="10"
-        y="10"
-        width="280"
-        height="160"
-        rx="15"
-        fill="rgba(28, 25, 23, 0.4)"
-        stroke="url(#logoGradient)"
-        strokeWidth="2"
-      />
-
-      {/* Initials with glow effect */}
-      <text
-        x="150"
-        y="80"
-        fontFamily="Arial, sans-serif"
-        fontSize="72"
-        fontWeight="bold"
-        fill="url(#logoGradient)"
-        textAnchor="middle"
-        filter="url(#glow)"
-      >
-        MR
-      </text>
-
-      {/* Full name */}
-      <text
-        x="150"
-        y="120"
-        fontFamily="Arial, sans-serif"
-        fontSize="20"
-        fontWeight="medium"
-        fill="#f5f5f4"
-        textAnchor="middle"
-      >
-        Mageshkumar Rajendiran
-      </text>
-
-      {/* Slogan */}
-      <text
-        x="150"
-        y="150"
-        fontFamily="Arial, sans-serif"
-        fontSize="18"
-        fontStyle="italic"
-        fill="#a8a29e"
-        textAnchor="middle"
-      >
-        Joy of Journey
-      </text>
-    </svg>
-  );
-};
+    <rect x="8" y="8" width="134" height="134" rx="30" fill="rgba(255,255,255,0.04)" stroke="rgba(250,204,21,0.55)" />
+    <path
+      d="M40 50h70M75 50v50M52 100h46"
+      fill="none"
+      stroke="url(#technoreadLogoGradient)"
+      strokeWidth="8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="112" cy="104" r="7" fill="#facc15" />
+    <text x="162" y="76" fontFamily="Space Grotesk, Arial, sans-serif" fontSize="35" fontWeight="700" fill="#fff">
+      Technoread
+    </text>
+    <text x="164" y="105" fontFamily="Space Grotesk, Arial, sans-serif" fontSize="14" letterSpacing="2.5" fill="#a8a29e">
+      BUILD · LEARN · SHARE
+    </text>
+  </svg>
+);
 
 export default Logo;
