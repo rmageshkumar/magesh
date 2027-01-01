@@ -38,7 +38,9 @@ const Navbar = () => {
             </div>
             <div>
               <ul className="flex items-center gap-4">
-                {NAVIGATION_LINKS.map((item, index) => (
+                <li><a href="/blog" className="text-sm hover:text-yellow-400">Blog</a></li>
+                <li><a href="/blog" className="block w-full text-lg">Blog</a></li>
+              {NAVIGATION_LINKS.map((item, index) => (
                   <li key={index}>
                     <a
                       href={item.href}
