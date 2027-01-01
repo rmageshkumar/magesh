@@ -8,6 +8,30 @@ const Navbar = () => {
 
   const toggleMobileMenu = () => setIsMobileMenuOpen((open) => !open);
 
+  // Scroll spy: highlight active nav link
+  useEffect(() => {
+    const sectionIds = NAVIGATION_LINKS.map((link) =>
+      link.href.replace("#", ""),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const handleLinkClick = (e, href) => {
     if (!href.startsWith("#")) return;
 

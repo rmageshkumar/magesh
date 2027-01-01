@@ -1,4 +1,3 @@
-import logo from "../assets/logo.png";
 import { SOCIAL_MEDIA_LINKS } from "../constants";
 import Logo from "./Logo";
 
@@ -6,7 +5,6 @@ const Footer = () => {
   return (
     <footer className="mb-8 mt-20">
       <div className="flex items-center justify-center">
-        {/* <img src={logo} width={200} className="my-20" /> */}
         <Logo width={350} className="h-10 w-auto" />
       </div>
       <div className="flex items-center justify-center gap-8">
@@ -15,7 +13,8 @@ const Footer = () => {
             key={index}
             href={link.href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label={link.name || `Social media link ${index + 1}`}
             className="text-gray-600 hover:text-gray-800"
           >
             {link.icon}

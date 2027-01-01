@@ -110,7 +110,8 @@ const ContactForm = () => {
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className="my-8 text-center text-4xl font-semibold tracking-tighter"
       >
         Let's Connect
@@ -120,7 +121,7 @@ const ContactForm = () => {
         variants={formVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
+        
       >
         <div className="flex flex-col space-y-4">
           <motion.div

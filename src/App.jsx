@@ -36,8 +36,8 @@ function App() {
           <Footer />
           <Toaster />
         </div>
-      </div>
-    </HelmetProvider>
+      </HelmetProvider>
+    </AnimationProvider>
   );
 }
 
