@@ -12,7 +12,8 @@ insert into public.blog_posts (
   'aem-eds-tutorial-from-installation-to-production',
   'AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production',
   'A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.',
-  '<div class="blog-kicker">AEM · 12 min read</div>
+  $eds_content$
+'<div class="blog-kicker">AEM · 12 min read</div>
 <h1>AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production</h1>
 <p class="blog-lead">A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.</p>
 <div class="blog-meta">Published January 1, 2027 · Mageshkumar Rajendiran</div>
@@ -81,7 +82,8 @@ aem up</code></pre>
 <div class="blog-table-wrap"><table><thead><tr><th>Area</th><th>Traditional AEM</th><th>EDS</th></tr></thead><tbody><tr><td>Frontend</td><td>HTL/components + clientlibs</td><td>Web-first HTML/CSS/JS blocks</td></tr><tr><td>Delivery</td><td>Publish + Dispatcher + CDN</td><td>Edge delivery + CDN</td></tr><tr><td>Development</td><td>AEM SDK/project build</td><td>Git + local web development</td></tr><tr><td>Authoring</td><td>AEM Sites authoring</td><td>Document-based and/or Universal Editor</td></tr></tbody></table></div>
 <h2>Next in this series</h2>
 <p>This is the first article in the Technoread AEM EDS series. Next we will build a real project step by step: project structure, custom blocks, Universal Editor, forms, API integration, SEO, performance, CI/CD and production deployment.</p>
-<div class="blog-callout"><strong>Official Adobe documentation</strong><p>Always cross-check implementation details against Adobe's current Edge Delivery Services documentation because the tooling and authoring capabilities continue to evolve.</p><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/build/tutorial" target="_blank" rel="noreferrer">Read Adobe's current EDS getting-started tutorial →</a></div>',
+<div class="blog-callout"><strong>Official Adobe documentation</strong><p>Always cross-check implementation details against Adobe's current Edge Delivery Services documentation because the tooling and authoring capabilities continue to evolve.</p><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/build/tutorial" target="_blank" rel="noreferrer">Read Adobe's current EDS getting-started tutorial →</a></div>
+$eds_content$,
   'AEM',
   'Mageshkumar Rajendiran',
   '2027-01-01T00:00:00+05:30',
