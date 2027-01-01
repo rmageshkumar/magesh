@@ -1,22 +1,44 @@
 import React from "react";
 
-const Logo = ({ width = 40, className = "" }) => (
+const Logo = ({ width = 220, className = "" }) => (
   <svg
     width={width}
-    height={width}
-    viewBox="0 0 48 48"
+    height={(width * 224) / 656}
+    viewBox="0 0 656 224"
     fill="none"
-    className={className}
     xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    role="img"
+    aria-label="Technoread"
   >
-    <rect width="48" height="48" rx="14" fill="url(#mrGrad)" />
-    <text x="24" y="34" fontFamily="system-ui, -apple-system, sans-serif" fontSize="22" fontWeight="800" fill="white" textAnchor="middle" letterSpacing="1">MR</text>
-    <defs>
-      <linearGradient id="mrGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#6366f1" />
-        <stop offset="1" stopColor="#8b5cf6" />
-      </linearGradient>
-    </defs>
+    <rect width="656" height="150" rx="18" fill="transparent" />
+    <path d="M104 81L139 93V105L121 110L139 122V143L104 131V81Z" fill="white" />
+    <path
+      d="M180 81L145 93V105L163 110L145 122V143L180 131V81Z"
+      fill="#63F5C5"
+    />
+    <text
+      x="210"
+      y="116"
+      fill="white"
+      fontFamily="Space Grotesk, Arial, sans-serif"
+      fontSize="44"
+      fontWeight="700"
+      letterSpacing="-1.2"
+    >
+      Technoread
+    </text>
+    <text
+      x="211"
+      y="148"
+      fill="white"
+      fontFamily="Space Grotesk, Arial, sans-serif"
+      fontSize="16"
+      fontWeight="500"
+      letterSpacing="3"
+    >
+      BUILD · LEARN · SHARE
+    </text>
   </svg>
 );
 
