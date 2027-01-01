@@ -33,13 +33,35 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const scrollToHash = () => {
+      if (window.location.pathname !== "/" || !window.location.hash) return;
+
+      const targetElement = document.getElementById(
+        window.location.hash.slice(1),
+      );
+      if (!targetElement) return;
+
+      window.scrollTo({
+        top:
+          targetElement.getBoundingClientRect().top +
+          window.pageYOffset -
+          85,
+      });
+    };
+
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
+  }, []);
+
   const handleLinkClick = (e, href) => {
     if (!href.startsWith("#")) return;
 
-    e.preventDefault();
     const targetElement = document.querySelector(href);
 
     if (targetElement) {
+      e.preventDefault();
       const offset = -85;
       const elementPosition = targetElement.getBoundingClientRect().top;
       window.scrollTo({
@@ -64,7 +86,7 @@ const Navbar = () => {
               {NAVIGATION_LINKS.map((item, index) => (
                 <li key={index}>
                   <a
-                    href={item.href}
+                    href={`/${item.href}`}
                     className={`rounded-xl px-3 py-2 text-sm transition hover:bg-white/10 hover:text-yellow-400 ${
                       activeSection === item.href.replace("#", "")
                         ? "bg-white/10 text-yellow-400"
@@ -103,7 +125,7 @@ const Navbar = () => {
             {NAVIGATION_LINKS.map((item, index) => (
               <li key={index}>
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   className={`block rounded-xl px-3 py-2.5 text-base transition hover:bg-white/10 hover:text-yellow-400 ${
                     activeSection === item.href.replace("#", "")
                       ? "bg-white/10 text-yellow-400"
