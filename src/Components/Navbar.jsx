@@ -31,7 +31,7 @@ const Navbar = () => {
       <div className="mx-auto max-w-5xl rounded-2xl border border-stone-50/20 bg-black/35 px-3 py-2 shadow-2xl backdrop-blur-xl">
         <div className="flex items-center justify-between gap-6">
           <a href="/" aria-label="Technoread home" className="shrink-0">
-            <Logo width={142} className="h-11 w-auto" />
+            <Logo width={190} className="h-14 w-auto" />
           </a>
 
           <div className="hidden lg:block">
