@@ -12,57 +12,31 @@ import {
 } from "react-icons/fa";
 
 const containerVariants = {
-  hidden: {
-    opacity: 0,
-  },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      duration: 0.5, // Reduced from 0.8
-      delay: 0.2, // Reduced from 0.3
-      staggerChildren: 0.15, // Reduced from 0.3
-    },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
 const itemVariants = {
-  hidden: (index) => ({
-    opacity: 0,
-    x: index % 2 === 0 ? -50 : 50, // Reduced from -70/70
-    y: 15, // Reduced from 20
-  }),
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
-    x: 0,
     y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 80, // Increased from 60
-      damping: 10, // Reduced from 12
-      duration: 0.5, // Reduced from 0.8
-    },
+    transition: { duration: 0.35, ease: "easeOut" },
   },
 };
 
 const iconVariants = {
-  hidden: {
-    scale: 0.5,
-    opacity: 0,
-    rotate: -5, // Reduced from -10
-  },
+  hidden: { scale: 0.8, opacity: 0 },
   visible: {
     scale: 1,
     opacity: 1,
-    rotate: 0,
-    transition: {
-      type: "spring",
-      stiffness: 300, // Increased from 260
-      damping: 15, // Reduced from 20
-      delay: 0.1, // Reduced from 0.2
-    },
+    transition: { duration: 0.3, ease: "easeOut" },
   },
   hover: {
-    scale: 1.1, // Reduced from 1.15
+    scale: 1.1,
     rotate: 5,
     transition: {
       type: "spring",
@@ -135,6 +109,7 @@ const ProjectPlanning = () => {
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.5 }} // Reduced from 0.8
         className="mb-16 text-center text-4xl font-semibold"
       >

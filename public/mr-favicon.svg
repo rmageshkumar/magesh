@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#2563eb" rx="100" ry="100" />
-  <text x="256" y="300" font-family="Arial, sans-serif" font-size="220" font-weight="bold" text-anchor="middle" fill="white">MR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stopColor="#6366f1"/>
+      <stop offset="1" stopColor="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#g)"/>
+  <text x="24" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="white" text-anchor="middle" letter-spacing="1">MR</text>
 </svg>

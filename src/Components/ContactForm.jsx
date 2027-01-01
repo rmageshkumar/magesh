@@ -38,42 +38,64 @@ const ContactForm = () => {
   const [captchaLoaded, setCaptchaLoaded] = useState(false);
   const recaptchaRef = useRef(null);
   const captchaContainerRef = useRef(null);
+  const sectionRef = useRef(null);
 
-  // Load reCAPTCHA script only once when component mounts
+  // Defer reCAPTCHA loading until contact form is visible
   useEffect(() => {
-    // Define callback for when reCAPTCHA script loads
-    window.onRecaptchaLoad = () => {
-      setCaptchaLoaded(true);
-      
-      // Render the reCAPTCHA widget
-      if (window.grecaptcha && captchaContainerRef.current) {
-        recaptchaRef.current = window.grecaptcha.render(captchaContainerRef.current, {
-          sitekey: '6Ley1xQrAAAAAAzAW_w8Lm2COd0N6CanJZegdKTr',
-          theme: 'dark',
-          callback: (value) => setCaptchaValue(value),
-          'expired-callback': () => setCaptchaValue(null)
-        });
+    let scriptLoaded = false;
+
+    const loadRecaptcha = () => {
+      if (scriptLoaded) return;
+      scriptLoaded = true;
+
+      window.onRecaptchaLoad = () => {
+        setCaptchaLoaded(true);
+        if (window.grecaptcha && captchaContainerRef.current) {
+          recaptchaRef.current = window.grecaptcha.render(
+            captchaContainerRef.current,
+            {
+              sitekey: "6Ley1xQrAAAAAAzAW_w8Lm2COd0N6CanJZegdKTr",
+              theme: "dark",
+              callback: (value) => setCaptchaValue(value),
+              "expired-callback": () => setCaptchaValue(null),
+            },
+          );
+        }
+      };
+
+      if (window.grecaptcha) {
+        window.onRecaptchaLoad();
+      } else {
+        const existingScript = document.querySelector(
+          'script[src*="recaptcha/api.js"]',
+        );
+        if (!existingScript) {
+          const script = document.createElement("script");
+          script.src =
+            "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
+          script.async = true;
+          script.defer = true;
+          document.head.appendChild(script);
+        }
       }
     };
 
-    // Check if script is already loaded
-    if (window.grecaptcha) {
-      window.onRecaptchaLoad();
-    } else {
-      // Load script only if it hasn't been loaded yet
-      const existingScript = document.querySelector('script[src*="recaptcha/api.js"]');
-      if (!existingScript) {
-        const script = document.createElement('script');
-        script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit';
-        script.async = true;
-        script.defer = true;
-        document.head.appendChild(script);
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          loadRecaptcha();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
     }
 
-    // Cleanup function
     return () => {
-      // Remove the callback when component unmounts
+      observer.disconnect();
       delete window.onRecaptchaLoad;
     };
   }, []);
@@ -126,7 +148,7 @@ const ContactForm = () => {
           "service_i6czlkb",
           "template_hom88kb",
           formData,
-          "3K_0_ska66SJw7H8N"
+          "3K_0_ska66SJw7H8N",
         )
         .then((response) => {
           toast.success("Message sent successfully");
@@ -149,12 +171,13 @@ const ContactForm = () => {
   };
 
   return (
-    <section className="p-4 lg:w-3/4" id="contact">
+    <section className="p-4 lg:w-3/4" id="contact" ref={sectionRef}>
       <Toaster />
       <motion.h2
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className="my-8 text-center text-4xl font-semibold tracking-tighter"
       >
         Let's Connect
@@ -164,7 +187,6 @@ const ContactForm = () => {
         variants={formVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
       >
         <div className="flex flex-col space-y-4">
           <motion.div

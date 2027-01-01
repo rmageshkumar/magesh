@@ -1,9 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="google-site-verification"
+      content="2RkuEjsLJZ7VdQmkLBM9dOaU4AHpYHYkSMbThryklG8"
+    />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-3WMQLTNJRL"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-3WMQLTNJRL");
+    </script>
+
+    <!-- Preconnect to Google Fonts for faster font delivery -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Preload critical font that paints the LCP text -->
+    <link
+      rel="preload"
+      href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Load font CSS without blocking render -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+
     <title>
       Mageshkumar Rajendiran | Senior AEM Frontend Developer & UI Lead
     </title>
@@ -28,7 +78,7 @@
       property="og:description"
       content="Senior AEM Frontend Developer with 14+ years of experience crafting digital solutions for enterprises like Lloyds Bank, Shell, and Visa."
     />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="/mr-favicon.svg" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -41,14 +91,14 @@
       property="twitter:description"
       content="Senior AEM Frontend Developer with 14+ years of experience crafting digital solutions for enterprises like Lloyds Bank, Shell, and Visa."
     />
-    <meta property="twitter:image" content="/og-image.jpg" />
+    <meta property="twitter:image" content="/mr-favicon.svg" />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#1c1917" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://technoread.net/" />
-    
+
     <!-- Structured Data for Person -->
     <script type="application/ld+json">
       {
@@ -76,7 +126,7 @@
         ]
       }
     </script>
-    
+
     <!-- Structured Data for WebSite -->
     <script type="application/ld+json">
       {
@@ -86,6 +136,15 @@
         "url": "https://technoread.net/",
         "description": "Portfolio website of Mageshkumar Rajendiran, Senior AEM Frontend Developer and UI Lead"
       }
+    </script>
+    <script>
+      // Add preload class to prevent animation flicker
+      document.documentElement.classList.add("js-preload");
+
+      // Remove preload class after page has loaded
+      window.addEventListener("load", function () {
+        document.documentElement.classList.remove("js-preload");
+      });
     </script>
   </head>
   <body>

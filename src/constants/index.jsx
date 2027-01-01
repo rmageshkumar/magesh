@@ -33,20 +33,47 @@ import {
   SiWordpress,
   SiDrupal,
   SiJoomla,
-  SiMagento,
   SiSanity,
   SiMysql,
   SiJquery,
-  SiAxios,
   SiCypress,
   SiLess,
-  SiAdobe,
   SiGoogleanalytics,
   SiStrapi,
   SiGrunt,
   SiGulp,
   SiWebpack,
 } from "react-icons/si";
+
+// Inline SVG fallbacks for removed simple-icons
+const AdobeIcon = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M13.966 22.624l-1.968-5.02H3.92l-1.918 5.02H0L7.128 2h2.688l7.2 20.624h-3.05zm-3.392-7.836l-.728-1.88-.728 1.88h1.456zm3.024-7.86l-3.608 9.704h2.32l3.608-9.704h-2.32zM24 2v20h-2.256V2H24z" />
+  </svg>
+);
+
+const AxiosIcon = ({ className }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <circle
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="currentColor"
+      strokeWidth="2"
+      fill="none"
+    />
+    <text
+      x="12"
+      y="16"
+      textAnchor="middle"
+      fontSize="10"
+      fill="currentColor"
+      fontWeight="bold"
+    >
+      Ax
+    </text>
+  </svg>
+);
 import { DiRedis, DiDatabase, DiMsqlServer } from "react-icons/di";
 import {
   FaNodeJs,
@@ -81,6 +108,15 @@ export const HERO = {
 };
 
 export const PROJECTS = [
+  {
+    id: 0,
+    name: "ClockHive",
+    description:
+      "A full-featured timezone management platform with AI scheduler, meeting planner, scrum poker, and 126+ countries. Built with Next.js 16, React 19, Prisma 6, TypeScript 7, and Turso. Deployed on Vercel with custom domain.",
+    image: projectImage1,
+    githubLink: "https://github.com/rmageshkumar/timezonehub",
+    liveLink: "https://www.clockhive.cc",
+  },
   {
     id: 1,
     name: "Personal Portfolio",
@@ -206,7 +242,7 @@ export const SKILLS = [
 
   // CMS Systems
   {
-    icon: <SiAdobe className="text-4xl text-red-600 lg:text-5xl" />,
+    icon: <AdobeIcon className="text-4xl text-red-600 lg:text-5xl" />,
     name: "AEM",
     experience: "7+ years",
     category: "CMS",
@@ -230,8 +266,8 @@ export const SKILLS = [
     category: "CMS",
   },
   {
-    icon: <SiMagento className="text-4xl text-orange-500 lg:text-5xl" />,
-    name: "Magento",
+    icon: <AdobeIcon className="text-4xl text-red-500 lg:text-5xl" />,
+    name: "Adobe Commerce (Magento)",
     experience: "5+ years",
     category: "CMS",
   },
@@ -296,7 +332,7 @@ export const SKILLS = [
     category: "Backend",
   },
   {
-    icon: <SiAxios className="text-4xl text-gray-600 lg:text-5xl" />,
+    icon: <AxiosIcon className="text-4xl text-gray-600 lg:text-5xl" />,
     name: "Axios",
     experience: "4+ years",
     category: "Tools",
@@ -330,7 +366,7 @@ export const SKILLS = [
 
   // Analytics & DevOps
   {
-    icon: <SiAdobe className="text-4xl text-red-600 lg:text-5xl" />,
+    icon: <AdobeIcon className="text-4xl text-red-600 lg:text-5xl" />,
     name: "Adobe Analytics",
     experience: "5+ years",
     category: "Analytics",
