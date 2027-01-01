@@ -13,8 +13,11 @@ import Footer from "./Components/Footer";
 import ProjectPlanning from "./Components/ProjectPlanning";
 import { HelmetProvider } from 'react-helmet-async';
 import SEO from './Components/SEO';
+import BlogPage from './Components/BlogPage';
 
 function App() {
+  if (window.location.pathname.startsWith("/blog")) return <BlogPage />;
+
   return (
     <HelmetProvider>
       <SEO />
