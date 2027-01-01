@@ -12,78 +12,7 @@ insert into public.blog_posts (
   'aem-eds-tutorial-from-installation-to-production',
   'AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production',
   'A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.',
-  $eds_content$
-<div class="blog-kicker">AEM · 12 min read</div>
-<h1>AEM Edge Delivery Services (EDS) Tutorial: From Installation to Production</h1>
-<p class="blog-lead">A practical AEM Edge Delivery Services tutorial covering project setup, local development, blocks, authoring, preview, publishing, Universal Editor and production deployment.</p>
-<div class="blog-meta">Published January 1, 2027 · Mageshkumar Rajendiran</div>
-<div class="blog-toc"><strong>In this guide</strong><a href="#what-is-eds">What is AEM EDS?</a><a href="#architecture">Architecture</a><a href="#prerequisites">Prerequisites</a><a href="#project">Create the project</a><a href="#local">Local development</a><a href="#blocks">Build a block</a><a href="#authoring">Authoring and preview</a><a href="#production">Production and next steps</a></div>
-<h2 id="what-is-eds">What is AEM Edge Delivery Services?</h2>
-<p>Adobe Experience Manager Edge Delivery Services (EDS) is a modern delivery architecture for building fast, content-rich websites. It is designed around edge delivery and a lightweight web development model.</p>
-<p>The frontend uses familiar technologies such as HTML, CSS and JavaScript. Content can be authored through supported document-based workflows or through AEM authoring experiences such as Universal Editor.</p>
-<h2 id="architecture">AEM EDS architecture</h2>
-<p>A simplified production flow looks like this:</p>
-<pre class="blog-code"><code>Authoring
-   ↓
-Content source / AEM
-   ↓
-EDS / Edge delivery
-   ↓
-CDN / Edge
-   ↓
-Browser
-
-Developer workflow
-   ↓
-GitHub repository
-   ↓
-Local development
-   ↓
-Preview
-   ↓
-Production</code></pre>
-<p>One of the biggest differences from traditional AEM is that the frontend project becomes a first-class part of the delivery architecture. Blocks, styles, JavaScript and project configuration live in Git.</p>
-<h2 id="prerequisites">Prerequisites</h2>
-<ul><li>GitHub account and an EDS project repository</li><li>Node.js and npm</li><li>Git</li><li>An Adobe environment when using AEM authoring or Universal Editor</li><li>Basic HTML, CSS and JavaScript knowledge</li></ul>
-<h2 id="project">Create your first EDS project</h2>
-<p>Start with Adobe's current EDS boilerplate rather than creating the project structure manually. The boilerplate gives you conventions for blocks, scripts, styles and development tooling.</p>
-<pre class="blog-code"><code>git clone &lt;your-repository-url&gt;
-cd &lt;your-project&gt;
-npm install</code></pre>
-<h2 id="local">Run EDS locally</h2>
-<p>Install the Adobe AEM CLI if it is not already available:</p>
-<pre class="blog-code"><code>npm install -g @adobe/aem-cli
-aem up</code></pre>
-<p>The local development server normally runs on <code>http://localhost:3000</code>. This gives you a fast feedback loop while developing blocks and styling.</p>
-<h2 id="blocks">Build your first block</h2>
-<p>Blocks are one of the most important EDS concepts. A block normally has a JavaScript file for decoration and a CSS file for presentation.</p>
-<pre class="blog-code"><code>blocks/
-  hero/
-    hero.js
-    hero.css
-
-  cards/
-    cards.js
-    cards.css</code></pre>
-<p>For a simple block, the JavaScript entry point can follow this pattern:</p>
-<pre class="blog-code"><code>export default function decorate(block) {
-  const rows = [...block.children];
-  rows.forEach((row) =&gt; row.classList.add('hero-row'));
-}</code></pre>
-<h2 id="authoring">Authoring, preview and publishing</h2>
-<p>EDS separates content authoring from frontend implementation. Depending on the project setup, authors can work with document-based content or with AEM and Universal Editor.</p>
-<p>This separation is useful for enterprise teams: authors can update content without requiring a frontend deployment, while developers evolve blocks and site behaviour through Git.</p>
-<h2 id="production">Production deployment</h2>
-<p>A production EDS implementation should include more than simply getting a page to render. Before launch, validate responsive behaviour, accessibility, metadata, canonical URLs, redirects, analytics, performance and error handling.</p>
-<ul><li>Repository and branch strategy established</li><li>Preview workflow verified</li><li>Production domain configured</li><li>SEO metadata and canonical URLs verified</li><li>Sitemap and robots rules verified</li><li>Analytics and consent requirements verified</li><li>Core Web Vitals and mobile performance tested</li><li>404 and redirect behaviour tested</li></ul>
-<h2>Where Universal Editor fits</h2>
-<p>For modern AEM projects, Universal Editor is an important part of the learning path. It allows authors to edit structured content in a visual experience while the frontend remains an EDS implementation.</p>
-<h2>Traditional AEM vs EDS</h2>
-<div class="blog-table-wrap"><table><thead><tr><th>Area</th><th>Traditional AEM</th><th>EDS</th></tr></thead><tbody><tr><td>Frontend</td><td>HTL/components + clientlibs</td><td>Web-first HTML/CSS/JS blocks</td></tr><tr><td>Delivery</td><td>Publish + Dispatcher + CDN</td><td>Edge delivery + CDN</td></tr><tr><td>Development</td><td>AEM SDK/project build</td><td>Git + local web development</td></tr><tr><td>Authoring</td><td>AEM Sites authoring</td><td>Document-based and/or Universal Editor</td></tr></tbody></table></div>
-<h2>Next in this series</h2>
-<p>This is the first article in the Technoread AEM EDS series. Next we will build a real project step by step: project structure, custom blocks, Universal Editor, forms, API integration, SEO, performance, CI/CD and production deployment.</p>
-<div class="blog-callout"><strong>Official Adobe documentation</strong><p>Always cross-check implementation details against Adobe's current Edge Delivery Services documentation because the tooling and authoring capabilities continue to evolve.</p><a href="https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/build/tutorial" target="_blank" rel="noreferrer">Read Adobe's current EDS getting-started tutorial →</a></div>
-$eds_content$,
+  convert_from(decode('PGRpdiBjbGFzcz0iYmxvZy1raWNrZXIiPkFFTSDCtyAxMiBtaW4gcmVhZDwvZGl2Pgo8aDE+QUVNIEVkZ2UgRGVsaXZlcnkgU2VydmljZXMgKEVEUykgVHV0b3JpYWw6IEZyb20gSW5zdGFsbGF0aW9uIHRvIFByb2R1Y3Rpb248L2gxPgo8cCBjbGFzcz0iYmxvZy1sZWFkIj5BIHByYWN0aWNhbCBBRU0gRWRnZSBEZWxpdmVyeSBTZXJ2aWNlcyB0dXRvcmlhbCBjb3ZlcmluZyBwcm9qZWN0IHNldHVwLCBsb2NhbCBkZXZlbG9wbWVudCwgYmxvY2tzLCBhdXRob3JpbmcsIHByZXZpZXcsIHB1Ymxpc2hpbmcsIFVuaXZlcnNhbCBFZGl0b3IgYW5kIHByb2R1Y3Rpb24gZGVwbG95bWVudC48L3A+CjxkaXYgY2xhc3M9ImJsb2ctbWV0YSI+UHVibGlzaGVkIEphbnVhcnkgMSwgMjAyNyDCtyBNYWdlc2hrdW1hciBSYWplbmRpcmFuPC9kaXY+CjxkaXYgY2xhc3M9ImJsb2ctdG9jIj48c3Ryb25nPkluIHRoaXMgZ3VpZGU8L3N0cm9uZz48YSBocmVmPSIjd2hhdC1pcy1lZHMiPldoYXQgaXMgQUVNIEVEUz88L2E+PGEgaHJlZj0iI2FyY2hpdGVjdHVyZSI+QXJjaGl0ZWN0dXJlPC9hPjxhIGhyZWY9IiNwcmVyZXF1aXNpdGVzIj5QcmVyZXF1aXNpdGVzPC9hPjxhIGhyZWY9IiNwcm9qZWN0Ij5DcmVhdGUgdGhlIHByb2plY3Q8L2E+PGEgaHJlZj0iI2xvY2FsIj5Mb2NhbCBkZXZlbG9wbWVudDwvYT48YSBocmVmPSIjYmxvY2tzIj5CdWlsZCBhIGJsb2NrPC9hPjxhIGhyZWY9IiNhdXRob3JpbmciPkF1dGhvcmluZyBhbmQgcHJldmlldzwvYT48YSBocmVmPSIjcHJvZHVjdGlvbiI+UHJvZHVjdGlvbiBhbmQgbmV4dCBzdGVwczwvYT48L2Rpdj4KPGgyIGlkPSJ3aGF0LWlzLWVkcyI+V2hhdCBpcyBBRU0gRWRnZSBEZWxpdmVyeSBTZXJ2aWNlcz88L2gyPgo8cD5BZG9iZSBFeHBlcmllbmNlIE1hbmFnZXIgRWRnZSBEZWxpdmVyeSBTZXJ2aWNlcyAoRURTKSBpcyBhIG1vZGVybiBkZWxpdmVyeSBhcmNoaXRlY3R1cmUgZm9yIGJ1aWxkaW5nIGZhc3QsIGNvbnRlbnQtcmljaCB3ZWJzaXRlcy4gSXQgaXMgZGVzaWduZWQgYXJvdW5kIGVkZ2UgZGVsaXZlcnkgYW5kIGEgbGlnaHR3ZWlnaHQgd2ViIGRldmVsb3BtZW50IG1vZGVsLjwvcD4KPHA+VGhlIGZyb250ZW5kIHVzZXMgZmFtaWxpYXIgdGVjaG5vbG9naWVzIHN1Y2ggYXMgSFRNTCwgQ1NTIGFuZCBKYXZhU2NyaXB0LiBDb250ZW50IGNhbiBiZSBhdXRob3JlZCB0aHJvdWdoIHN1cHBvcnRlZCBkb2N1bWVudC1iYXNlZCB3b3JrZmxvd3Mgb3IgdGhyb3VnaCBBRU0gYXV0aG9yaW5nIGV4cGVyaWVuY2VzIHN1Y2ggYXMgVW5pdmVyc2FsIEVkaXRvci48L3A+CjxoMiBpZD0iYXJjaGl0ZWN0dXJlIj5BRU0gRURTIGFyY2hpdGVjdHVyZTwvaDI+CjxwPkEgc2ltcGxpZmllZCBwcm9kdWN0aW9uIGZsb3cgbG9va3MgbGlrZSB0aGlzOjwvcD4KPHByZSBjbGFzcz0iYmxvZy1jb2RlIj48Y29kZT5BdXRob3JpbmcKICAg4oaTCkNvbnRlbnQgc291cmNlIC8gQUVNCiAgIOKGkwpFRFMgLyBFZGdlIGRlbGl2ZXJ5CiAgIOKGkwpDRE4gLyBFZGdlCiAgIOKGkwpCcm93c2VyCgpEZXZlbG9wZXIgd29ya2Zsb3cKICAg4oaTCkdpdEh1YiByZXBvc2l0b3J5CiAgIOKGkwpMb2NhbCBkZXZlbG9wbWVudAogICDihpMKUHJldmlldwogICDihpMKUHJvZHVjdGlvbjwvY29kZT48L3ByZT4KPHA+T25lIG9mIHRoZSBiaWdnZXN0IGRpZmZlcmVuY2VzIGZyb20gdHJhZGl0aW9uYWwgQUVNIGlzIHRoYXQgdGhlIGZyb250ZW5kIHByb2plY3QgYmVjb21lcyBhIGZpcnN0LWNsYXNzIHBhcnQgb2YgdGhlIGRlbGl2ZXJ5IGFyY2hpdGVjdHVyZS4gQmxvY2tzLCBzdHlsZXMsIEphdmFTY3JpcHQgYW5kIHByb2plY3QgY29uZmlndXJhdGlvbiBsaXZlIGluIEdpdC48L3A+CjxoMiBpZD0icHJlcmVxdWlzaXRlcyI+UHJlcmVxdWlzaXRlczwvaDI+Cjx1bD48bGk+R2l0SHViIGFjY291bnQgYW5kIGFuIEVEUyBwcm9qZWN0IHJlcG9zaXRvcnk8L2xpPjxsaT5Ob2RlLmpzIGFuZCBucG08L2xpPjxsaT5HaXQ8L2xpPjxsaT5BbiBBZG9iZSBlbnZpcm9ubWVudCB3aGVuIHVzaW5nIEFFTSBhdXRob3Jpbmcgb3IgVW5pdmVyc2FsIEVkaXRvcjwvbGk+PGxpPkJhc2ljIEhUTUwsIENTUyBhbmQgSmF2YVNjcmlwdCBrbm93bGVkZ2U8L2xpPjwvdWw+CjxoMiBpZD0icHJvamVjdCI+Q3JlYXRlIHlvdXIgZmlyc3QgRURTIHByb2plY3Q8L2gyPgo8cD5TdGFydCB3aXRoIEFkb2JlJ3MgY3VycmVudCBFRFMgYm9pbGVycGxhdGUgcmF0aGVyIHRoYW4gY3JlYXRpbmcgdGhlIHByb2plY3Qgc3RydWN0dXJlIG1hbnVhbGx5LiBUaGUgYm9pbGVycGxhdGUgZ2l2ZXMgeW91IGNvbnZlbnRpb25zIGZvciBibG9ja3MsIHNjcmlwdHMsIHN0eWxlcyBhbmQgZGV2ZWxvcG1lbnQgdG9vbGluZy48L3A+CjxwcmUgY2xhc3M9ImJsb2ctY29kZSI+PGNvZGU+Z2l0IGNsb25lICZsdDt5b3VyLXJlcG9zaXRvcnktdXJsJmd0OwpjZCAmbHQ7eW91ci1wcm9qZWN0Jmd0OwpucG0gaW5zdGFsbDwvY29kZT48L3ByZT4KPGgyIGlkPSJsb2NhbCI+UnVuIEVEUyBsb2NhbGx5PC9oMj4KPHA+SW5zdGFsbCB0aGUgQWRvYmUgQUVNIENMSSBpZiBpdCBpcyBub3QgYWxyZWFkeSBhdmFpbGFibGU6PC9wPgo8cHJlIGNsYXNzPSJibG9nLWNvZGUiPjxjb2RlPm5wbSBpbnN0YWxsIC1nIEBhZG9iZS9hZW0tY2xpCmFlbSB1cDwvY29kZT48L3ByZT4KPHA+VGhlIGxvY2FsIGRldmVsb3BtZW50IHNlcnZlciBub3JtYWxseSBydW5zIG9uIDxjb2RlPmh0dHA6Ly9sb2NhbGhvc3Q6MzAwMDwvY29kZT4uIFRoaXMgZ2l2ZXMgeW91IGEgZmFzdCBmZWVkYmFjayBsb29wIHdoaWxlIGRldmVsb3BpbmcgYmxvY2tzIGFuZCBzdHlsaW5nLjwvcD4KPGgyIGlkPSJibG9ja3MiPkJ1aWxkIHlvdXIgZmlyc3QgYmxvY2s8L2gyPgo8cD5CbG9ja3MgYXJlIG9uZSBvZiB0aGUgbW9zdCBpbXBvcnRhbnQgRURTIGNvbmNlcHRzLiBBIGJsb2NrIG5vcm1hbGx5IGhhcyBhIEphdmFTY3JpcHQgZmlsZSBmb3IgZGVjb3JhdGlvbiBhbmQgYSBDU1MgZmlsZSBmb3IgcHJlc2VudGF0aW9uLjwvcD4KPHByZSBjbGFzcz0iYmxvZy1jb2RlIj48Y29kZT5ibG9ja3MvCiAgaGVyby8KICAgIGhlcm8uanMKICAgIGhlcm8uY3NzCgogIGNhcmRzLwogICAgY2FyZHMuanMKICAgIGNhcmRzLmNzczwvY29kZT48L3ByZT4KPHA+Rm9yIGEgc2ltcGxlIGJsb2NrLCB0aGUgSmF2YVNjcmlwdCBlbnRyeSBwb2ludCBjYW4gZm9sbG93IHRoaXMgcGF0dGVybjo8L3A+CjxwcmUgY2xhc3M9ImJsb2ctY29kZSI+PGNvZGU+ZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gZGVjb3JhdGUoYmxvY2spIHsKICBjb25zdCByb3dzID0gWy4uLmJsb2NrLmNoaWxkcmVuXTsKICByb3dzLmZvckVhY2goKHJvdykgPSZndDsgcm93LmNsYXNzTGlzdC5hZGQoJ2hlcm8tcm93JykpOwp9PC9jb2RlPjwvcHJlPgo8aDIgaWQ9ImF1dGhvcmluZyI+QXV0aG9yaW5nLCBwcmV2aWV3IGFuZCBwdWJsaXNoaW5nPC9oMj4KPHA+RURTIHNlcGFyYXRlcyBjb250ZW50IGF1dGhvcmluZyBmcm9tIGZyb250ZW5kIGltcGxlbWVudGF0aW9uLiBEZXBlbmRpbmcgb24gdGhlIHByb2plY3Qgc2V0dXAsIGF1dGhvcnMgY2FuIHdvcmsgd2l0aCBkb2N1bWVudC1iYXNlZCBjb250ZW50IG9yIHdpdGggQUVNIGFuZCBVbml2ZXJzYWwgRWRpdG9yLjwvcD4KPHA+VGhpcyBzZXBhcmF0aW9uIGlzIHVzZWZ1bCBmb3IgZW50ZXJwcmlzZSB0ZWFtczogYXV0aG9ycyBjYW4gdXBkYXRlIGNvbnRlbnQgd2l0aG91dCByZXF1aXJpbmcgYSBmcm9udGVuZCBkZXBsb3ltZW50LCB3aGlsZSBkZXZlbG9wZXJzIGV2b2x2ZSBibG9ja3MgYW5kIHNpdGUgYmVoYXZpb3VyIHRocm91Z2ggR2l0LjwvcD4KPGgyIGlkPSJwcm9kdWN0aW9uIj5Qcm9kdWN0aW9uIGRlcGxveW1lbnQ8L2gyPgo8cD5BIHByb2R1Y3Rpb24gRURTIGltcGxlbWVudGF0aW9uIHNob3VsZCBpbmNsdWRlIG1vcmUgdGhhbiBzaW1wbHkgZ2V0dGluZyBhIHBhZ2UgdG8gcmVuZGVyLiBCZWZvcmUgbGF1bmNoLCB2YWxpZGF0ZSByZXNwb25zaXZlIGJlaGF2aW91ciwgYWNjZXNzaWJpbGl0eSwgbWV0YWRhdGEsIGNhbm9uaWNhbCBVUkxzLCByZWRpcmVjdHMsIGFuYWx5dGljcywgcGVyZm9ybWFuY2UgYW5kIGVycm9yIGhhbmRsaW5nLjwvcD4KPHVsPjxsaT5SZXBvc2l0b3J5IGFuZCBicmFuY2ggc3RyYXRlZ3kgZXN0YWJsaXNoZWQ8L2xpPjxsaT5QcmV2aWV3IHdvcmtmbG93IHZlcmlmaWVkPC9saT48bGk+UHJvZHVjdGlvbiBkb21haW4gY29uZmlndXJlZDwvbGk+PGxpPlNFTyBtZXRhZGF0YSBhbmQgY2Fub25pY2FsIFVSTHMgdmVyaWZpZWQ8L2xpPjxsaT5TaXRlbWFwIGFuZCByb2JvdHMgcnVsZXMgdmVyaWZpZWQ8L2xpPjxsaT5BbmFseXRpY3MgYW5kIGNvbnNlbnQgcmVxdWlyZW1lbnRzIHZlcmlmaWVkPC9saT48bGk+Q29yZSBXZWIgVml0YWxzIGFuZCBtb2JpbGUgcGVyZm9ybWFuY2UgdGVzdGVkPC9saT48bGk+NDA0IGFuZCByZWRpcmVjdCBiZWhhdmlvdXIgdGVzdGVkPC9saT48L3VsPgo8aDI+V2hlcmUgVW5pdmVyc2FsIEVkaXRvciBmaXRzPC9oMj4KPHA+Rm9yIG1vZGVybiBBRU0gcHJvamVjdHMsIFVuaXZlcnNhbCBFZGl0b3IgaXMgYW4gaW1wb3J0YW50IHBhcnQgb2YgdGhlIGxlYXJuaW5nIHBhdGguIEl0IGFsbG93cyBhdXRob3JzIHRvIGVkaXQgc3RydWN0dXJlZCBjb250ZW50IGluIGEgdmlzdWFsIGV4cGVyaWVuY2Ugd2hpbGUgdGhlIGZyb250ZW5kIHJlbWFpbnMgYW4gRURTIGltcGxlbWVudGF0aW9uLjwvcD4KPGgyPlRyYWRpdGlvbmFsIEFFTSB2cyBFRFM8L2gyPgo8ZGl2IGNsYXNzPSJibG9nLXRhYmxlLXdyYXAiPjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5BcmVhPC90aD48dGg+VHJhZGl0aW9uYWwgQUVNPC90aD48dGg+RURTPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5Pjx0cj48dGQ+RnJvbnRlbmQ8L3RkPjx0ZD5IVEwvY29tcG9uZW50cyArIGNsaWVudGxpYnM8L3RkPjx0ZD5XZWItZmlyc3QgSFRNTC9DU1MvSlMgYmxvY2tzPC90ZD48L3RyPjx0cj48dGQ+RGVsaXZlcnk8L3RkPjx0ZD5QdWJsaXNoICsgRGlzcGF0Y2hlciArIENETjwvdGQ+PHRkPkVkZ2UgZGVsaXZlcnkgKyBDRE48L3RkPjwvdHI+PHRyPjx0ZD5EZXZlbG9wbWVudDwvdGQ+PHRkPkFFTSBTREsvcHJvamVjdCBidWlsZDwvdGQ+PHRkPkdpdCArIGxvY2FsIHdlYiBkZXZlbG9wbWVudDwvdGQ+PC90cj48dHI+PHRkPkF1dGhvcmluZzwvdGQ+PHRkPkFFTSBTaXRlcyBhdXRob3Jpbmc8L3RkPjx0ZD5Eb2N1bWVudC1iYXNlZCBhbmQvb3IgVW5pdmVyc2FsIEVkaXRvcjwvdGQ+PC90cj48L3Rib2R5PjwvdGFibGU+PC9kaXY+CjxoMj5OZXh0IGluIHRoaXMgc2VyaWVzPC9oMj4KPHA+VGhpcyBpcyB0aGUgZmlyc3QgYXJ0aWNsZSBpbiB0aGUgVGVjaG5vcmVhZCBBRU0gRURTIHNlcmllcy4gTmV4dCB3ZSB3aWxsIGJ1aWxkIGEgcmVhbCBwcm9qZWN0IHN0ZXAgYnkgc3RlcDogcHJvamVjdCBzdHJ1Y3R1cmUsIGN1c3RvbSBibG9ja3MsIFVuaXZlcnNhbCBFZGl0b3IsIGZvcm1zLCBBUEkgaW50ZWdyYXRpb24sIFNFTywgcGVyZm9ybWFuY2UsIENJL0NEIGFuZCBwcm9kdWN0aW9uIGRlcGxveW1lbnQuPC9wPgo8ZGl2IGNsYXNzPSJibG9nLWNhbGxvdXQiPjxzdHJvbmc+T2ZmaWNpYWwgQWRvYmUgZG9jdW1lbnRhdGlvbjwvc3Ryb25nPjxwPkFsd2F5cyBjcm9zcy1jaGVjayBpbXBsZW1lbnRhdGlvbiBkZXRhaWxzIGFnYWluc3QgQWRvYmUncyBjdXJyZW50IEVkZ2UgRGVsaXZlcnkgU2VydmljZXMgZG9jdW1lbnRhdGlvbiBiZWNhdXNlIHRoZSB0b29saW5nIGFuZCBhdXRob3JpbmcgY2FwYWJpbGl0aWVzIGNvbnRpbnVlIHRvIGV2b2x2ZS48L3A+PGEgaHJlZj0iaHR0cHM6Ly9leHBlcmllbmNlbGVhZ3VlLmFkb2JlLmNvbS9lbi9kb2NzL2V4cGVyaWVuY2UtbWFuYWdlci1jbG91ZC1zZXJ2aWNlL2NvbnRlbnQvZWRnZS1kZWxpdmVyeS9idWlsZC90dXRvcmlhbCIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9yZWZlcnJlciI+UmVhZCBBZG9iZSdzIGN1cnJlbnQgRURTIGdldHRpbmctc3RhcnRlZCB0dXRvcmlhbCDihpI8L2E+PC9kaXY+', 'base64'), 'UTF8'),
   'AEM',
   'Mageshkumar Rajendiran',
   '2027-01-01T00:00:00+05:30',
