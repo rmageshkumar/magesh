@@ -27,11 +27,11 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed left-0 right-0 top-3 z-50 px-4">
+    <nav className="fixed left-0 right-0 top-0 z-50 px-4">
       <div className="mx-auto max-w-5xl rounded-2xl border border-stone-50/20 bg-black/35 px-3 py-2 shadow-2xl backdrop-blur-xl">
         <div className="flex items-center justify-between gap-6">
           <a href="/" aria-label="Technoread home" className="shrink-0">
-            <Logo width={220} className="h-auto w-[190px] sm:w-[220px]" />
+            <Logo width={250} className="h-auto w-[220px] sm:w-[250px]" />
           </a>
 
           <div className="hidden lg:block">
